@@ -102,10 +102,10 @@ export function CodePanel({
 
               const rowToneClass = isHighlighted
                 ? highlightTone === 'danger'
-                  ? 'border-l-[5px] border-accent-danger bg-[#E11D48]/22 opacity-100'
-                  : 'border-l-[5px] border-accent-amber bg-[#F59E0B]/[0.18] opacity-100'
+                  ? 'border-l-[5px] border-accent-danger bg-[#E11D48]/24 opacity-100 shadow-[inset_4px_0_14px_rgba(225,29,72,0.34)]'
+                  : 'border-l-[5px] border-accent-amber bg-[#F59E0B]/[0.19] opacity-100 shadow-[inset_4px_0_14px_rgba(245,158,11,0.28)]'
                 : hasAnyHighlight
-                  ? 'border-l-[5px] border-transparent opacity-[0.44]'
+                  ? 'border-l-[5px] border-transparent opacity-[0.42]'
                   : 'border-l-[5px] border-transparent opacity-[0.42]';
 
               return (

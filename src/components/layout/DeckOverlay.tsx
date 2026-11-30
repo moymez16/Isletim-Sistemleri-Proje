@@ -1,16 +1,21 @@
+import { isFeatureEnabled } from '../../config/features';
 import { getSpeakerForSlide } from '../../config/speakers';
 import {
   DeckKeyboardBridge,
   usePresentationStep,
 } from '../../engine/usePresentationStep';
+import { LiveSimulatorDrawer } from './LiveSimulatorDrawer';
 import { SemaphoreTopBar } from './SemaphoreTopBar';
+import { SlideNavHud } from './SlideNavHud';
 import { SpeakerBadge } from './SpeakerBadge';
 
 /**
  * Spectacle <Deck> üst katmanı:
- * - Klavye kontrol köprüsü (Sağ Ok / Space / Sol Ok / R / F / M + Spectacle menü engeli)
+ * - Klavye kontrol köprüsü (Sağ Ok / Space / Sol Ok / R / F / M / S / G / Esc)
  * - Alt-orta canlı SemaphoreTopBar (KESİNLİKLE yalnızca Slayt 4–9'da)
  * - Sol-alt sade SpeakerBadge (+ sessize alındığında M göstergesi)
+ * - Özellik #2: LiveSimulatorDrawer ('S')
+ * - Özellik #4: SlideNavHud (İlerleme çizgisi + 'G' menüsü)
  */
 export function DeckOverlay() {
   const { slideIndex, currentSlide, currentStep, isMuted } = usePresentationStep();
@@ -30,6 +35,8 @@ export function DeckOverlay() {
         alertBadge={currentStep.alertBadge}
       />
       <SpeakerBadge speaker={speaker} isMuted={isMuted} />
+      {isFeatureEnabled(2) ? <LiveSimulatorDrawer /> : null}
+      {isFeatureEnabled(4) ? <SlideNavHud /> : null}
     </>
   );
 }

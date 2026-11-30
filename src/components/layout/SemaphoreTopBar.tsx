@@ -21,7 +21,7 @@ function toValueMap(items?: SemaphoreItem[]): ValueMap {
 }
 
 /**
- * Alt-ortada tam hizalı, projeksiyon ölçekli canlı semafor göstergesi (Seçenek 2).
+ * Alt-ortada tam hizalı, mekanik tambur geçişli canlı semafor göstergesi.
  */
 export function SemaphoreTopBar({
   visible,
@@ -73,11 +73,15 @@ export function SemaphoreTopBar({
         {visible && computedItems.length > 0 ? (
           <motion.div
             key="semaphore-bottom-strip"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="flex items-center gap-1 rounded-xl border border-[#CFC9BE] bg-[#EFECE5]/95 px-4 py-2 shadow-[0_2px_12px_rgba(28,25,23,0.08)]"
+            initial={{ opacity: 0, y: 14, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 14, scale: 0.97 }}
+            transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+            className={`flex items-center gap-1 rounded-xl border bg-[#EFECE5]/95 px-4 py-2 backdrop-blur-sm transition-shadow duration-300 ${
+              alertBadge
+                ? 'border-[#BE123C]/70 shadow-[0_4px_24px_rgba(190,18,60,0.22)]'
+                : 'border-[#CFC9BE] shadow-[0_4px_16px_rgba(28,25,23,0.1)]'
+            }`}
             role="status"
             aria-live="polite"
             aria-label="Canlı Semafor ve Değişken Durumu"
@@ -98,13 +102,22 @@ export function SemaphoreTopBar({
                     }`}
                   >
                     {isChanged ? (
-                      <motion.span
-                        layoutId={`changed-line-${item.name}`}
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={{ duration: 0.22 }}
-                        className="absolute inset-x-3 -bottom-0.5 h-[3.5px] rounded-full bg-[#B45309]"
-                      />
+                      <>
+                        <motion.span
+                          key={`pulse-${item.name}-${stepIndex}`}
+                          initial={{ opacity: 0.55, scale: 0.88 }}
+                          animate={{ opacity: 0, scale: 1.18 }}
+                          transition={{ duration: 0.55, ease: 'easeOut' }}
+                          className="pointer-events-none absolute inset-1 rounded-lg bg-amber-400/35"
+                        />
+                        <motion.span
+                          layoutId={`changed-line-${item.name}`}
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
+                          transition={{ type: 'spring', stiffness: 420, damping: 26 }}
+                          className="absolute inset-x-3 -bottom-0.5 h-[3.5px] rounded-full bg-[#B45309] shadow-[0_0_8px_rgba(180,83,9,0.5)]"
+                        />
+                      </>
                     ) : null}
 
                     <span
@@ -117,28 +130,33 @@ export function SemaphoreTopBar({
                       {item.name}
                     </span>
 
-                    <motion.span
-                      key={`${item.name}-val-${String(item.value)}`}
-                      initial={isChanged ? { y: 6, opacity: 0 } : false}
-                      animate={{ y: 0, opacity: 1 }}
-                      transition={{ duration: 0.2, ease: 'easeOut' }}
-                      className={`font-ledger text-[31px] font-bold leading-none tabular-nums ${
-                        alertBadge && item.tone === 'danger'
-                          ? 'text-[#BE123C]'
-                          : isChanged
-                            ? 'text-[#B45309]'
-                            : 'text-[#1C1917]'
-                      }`}
-                    >
-                      {item.value}
-                    </motion.span>
+                    <div className="relative inline-flex h-[34px] items-center overflow-hidden">
+                      <AnimatePresence mode="popLayout" initial={false}>
+                        <motion.span
+                          key={`${item.name}-val-${String(item.value)}`}
+                          initial={isChanged ? { y: 18, opacity: 0, scale: 0.85 } : false}
+                          animate={{ y: 0, opacity: 1, scale: 1 }}
+                          exit={{ y: -18, opacity: 0, scale: 0.85 }}
+                          transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+                          className={`inline-block font-ledger text-[31px] font-bold leading-none tabular-nums ${
+                            alertBadge && item.tone === 'danger'
+                              ? 'text-[#BE123C]'
+                              : isChanged
+                                ? 'text-[#B45309]'
+                                : 'text-[#1C1917]'
+                          }`}
+                        >
+                          {item.value}
+                        </motion.span>
+                      </AnimatePresence>
+                    </div>
 
                     {isChanged && item.prevValue !== undefined ? (
                       <motion.span
                         key={`${item.name}-delta-${String(item.prevValue)}-${String(item.value)}`}
-                        initial={{ opacity: 0, x: -4 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.2 }}
+                        initial={{ opacity: 0, x: -6, scale: 0.9 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        transition={{ type: 'spring', stiffness: 380, damping: 24 }}
                         className="font-ledger text-[15px] font-bold text-[#9A3412]"
                       >
                         ({item.prevValue}→{item.value})
@@ -153,13 +171,13 @@ export function SemaphoreTopBar({
               {alertBadge ? (
                 <motion.div
                   key={alertBadge.text}
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ duration: 0.18 }}
-                  className="ml-2 flex items-center gap-2 rounded-lg bg-[#BE123C] px-4 py-1.5 text-white"
+                  initial={{ opacity: 0, scale: 0.85, x: 8 }}
+                  animate={{ opacity: 1, scale: 1, x: 0 }}
+                  exit={{ opacity: 0, scale: 0.85, x: 8 }}
+                  transition={{ type: 'spring', stiffness: 420, damping: 22 }}
+                  className="ml-2 flex items-center gap-2 rounded-lg bg-[#BE123C] px-4 py-1.5 text-white shadow-[0_0_18px_rgba(190,18,60,0.45)]"
                 >
-                  <span className="h-2.5 w-2.5 rounded-full bg-white animate-pulse" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-white animate-ping" />
                   <span className="font-ledger text-[17px] font-bold tracking-[0.06em] uppercase whitespace-nowrap">
                     {alertBadge.text}
                   </span>

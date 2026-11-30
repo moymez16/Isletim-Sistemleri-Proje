@@ -7,7 +7,7 @@ import { CockroachBase, type CockroachCharacterProps } from './CockroachBase';
  */
 export function TutunAbi(props: CockroachCharacterProps) {
   return (
-    <CockroachBase ariaLabel="Tütün Abi — Tobacco Smoker" {...props}>
+    <CockroachBase ariaLabel="Tütün Abi — Tobacco Smoker" personality="tutun" {...props}>
       {({ uid }) => (
         <>
           <defs>
@@ -231,8 +231,12 @@ export function TutunAbi(props: CockroachCharacterProps) {
 
             {/* Sol Göz (Yorgun ağır göz kapağı) */}
             <ellipse cx="91" cy="94" rx="15" ry="13.5" fill="#ECEAE2" stroke="#2D1609" strokeWidth="1.8" />
-            <circle cx="92" cy="96" r="6" fill="#2A1A10" />
-            <circle cx="90" cy="94" r="2" fill="#FFFFFF" />
+            <g data-part="pupils">
+              <circle cx="92" cy="96" r="6" fill="#2A1A10" />
+              <circle cx="90" cy="94" r="2" fill="#FFFFFF" />
+              <circle cx="128" cy="96" r="6" fill="#2A1A10" />
+              <circle cx="126" cy="94" r="2" fill="#FFFFFF" />
+            </g>
             {/* Yorgun üst kapak */}
             <path
               d="M75 93 C80 79, 102 79, 107 93 C98 90, 84 90, 75 93 Z"
@@ -243,8 +247,6 @@ export function TutunAbi(props: CockroachCharacterProps) {
 
             {/* Sağ Göz (Yorgun ağır göz kapağı) */}
             <ellipse cx="129" cy="94" rx="15" ry="13.5" fill="#ECEAE2" stroke="#2D1609" strokeWidth="1.8" />
-            <circle cx="128" cy="96" r="6" fill="#2A1A10" />
-            <circle cx="126" cy="94" r="2" fill="#FFFFFF" />
             {/* Yorgun üst kapak */}
             <path
               d="M113 93 C118 79, 140 79, 145 93 C136 90, 122 90, 113 93 Z"

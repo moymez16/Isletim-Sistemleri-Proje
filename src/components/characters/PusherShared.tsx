@@ -121,19 +121,21 @@ export function PusherShared({ palette, ...props }: PusherSharedProps) {
             />
 
             {/* Sağ Parlak Rugan Ayakkabı */}
-            <path
-              d="M122 267 L136 267 L144 273 C152 276, 152 284, 146 284 L125 284 C120 282, 120 274, 122 267 Z"
-              fill={`url(#${uid}-shoe)`}
-              stroke={palette.shoeStroke}
-              strokeWidth="1.6"
-            />
-            <path
-              d="M129 276 Q136 274 143 276"
-              stroke={palette.shoeHighlight}
-              strokeWidth="2"
-              strokeLinecap="round"
-              opacity="0.85"
-            />
+            <g data-part="shoe-right">
+              <path
+                d="M122 267 L136 267 L144 273 C152 276, 152 284, 146 284 L125 284 C120 282, 120 274, 122 267 Z"
+                fill={`url(#${uid}-shoe)`}
+                stroke={palette.shoeStroke}
+                strokeWidth="1.6"
+              />
+              <path
+                d="M129 276 Q136 274 143 276"
+                stroke={palette.shoeHighlight}
+                strokeWidth="2"
+                strokeLinecap="round"
+                opacity="0.85"
+              />
+            </g>
           </g>
 
           {/* Gövde + Blazer Ceket + Beyaz Manşetli Kollar */}
@@ -219,7 +221,15 @@ export function PusherShared({ palette, ...props }: PusherSharedProps) {
 
             {/* Beyaz Cep Mendili (Pusher B) */}
             {palette.hasPocketSquare ? (
-              <path d="M123 136 L132 127 L137 136 Z" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="0.9" />
+              <g>
+                <path d="M123 136 L132 127 L137 136 Z" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="0.9" />
+                <path
+                  data-part="pocket-glint"
+                  d="M132 122 L133 128 L139 129 L133 130 L132 136 L131 130 L125 129 L131 128 Z"
+                  fill="#E0F2FE"
+                  opacity="0"
+                />
+              </g>
             ) : null}
           </g>
 
@@ -258,12 +268,13 @@ export function PusherShared({ palette, ...props }: PusherSharedProps) {
 
             {/* İri Parlak Beyaz Dışa Çıkık Gözler (Pusher ailesi imzası) */}
             <circle cx="92" cy="74" r="13.5" fill="#FFFFFF" stroke="#3B1F0D" strokeWidth="1.6" />
-            <circle cx="94" cy="74" r="6.2" fill="#1C120B" />
-            <circle cx="91.5" cy="71" r="2.4" fill="#FFFFFF" />
-
             <circle cx="128" cy="74" r="13.5" fill="#FFFFFF" stroke="#3B1F0D" strokeWidth="1.6" />
-            <circle cx="126" cy="74" r="6.2" fill="#1C120B" />
-            <circle cx="123.5" cy="71" r="2.4" fill="#FFFFFF" />
+            <g data-part="pupils">
+              <circle cx="94" cy="74" r="6.2" fill="#1C120B" />
+              <circle cx="91.5" cy="71" r="2.4" fill="#FFFFFF" />
+              <circle cx="126" cy="74" r="6.2" fill="#1C120B" />
+              <circle cx="123.5" cy="71" r="2.4" fill="#FFFFFF" />
+            </g>
 
             {/* Göz kırpma */}
             <g data-part="eyelids">

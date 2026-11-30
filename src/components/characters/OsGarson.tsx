@@ -14,6 +14,7 @@ export function OsGarson({ agentTag, ...props }: OsGarsonProps) {
   return (
     <CockroachBase
       ariaLabel={agentTag ? `OS Garson — Agent ${agentTag}` : 'OS Garson — Agent'}
+      personality="garson"
       {...props}
     >
       {({ uid }) => (
@@ -140,6 +141,12 @@ export function OsGarson({ agentTag, ...props }: OsGarsonProps) {
             ) : (
               <circle cx="132" cy="144" r="2.2" fill="#713F12" />
             )}
+            <g data-part="badge-glint" opacity="0">
+              <path
+                d="M132 135 L133.4 142.6 L141 144 L133.4 145.4 L132 153 L130.6 145.4 L123 144 L130.6 142.6 Z"
+                fill="#FEF9C3"
+              />
+            </g>
 
             {/* Beyaz Cep Mendili */}
             <path d="M126 164 L137 156 L142 164 Z" fill="#F8FAFC" />
@@ -213,13 +220,14 @@ export function OsGarson({ agentTag, ...props }: OsGarsonProps) {
 
             {/* Ciddi Yarı Kapalı Gözler */}
             <ellipse cx="92" cy="87" rx="14" ry="12.5" fill="#F1EFEA" stroke="#241006" strokeWidth="1.6" />
-            <circle cx="93" cy="89" r="5.6" fill="#1F1108" />
-            <circle cx="91" cy="87" r="2" fill="#FFFFFF" />
-            <path d="M77 85 C83 73, 102 73, 107 85 C98 83, 85 83, 77 85 Z" fill="#6E3C1D" stroke="#241006" strokeWidth="1.5" />
-
             <ellipse cx="128" cy="87" rx="14" ry="12.5" fill="#F1EFEA" stroke="#241006" strokeWidth="1.6" />
-            <circle cx="127" cy="89" r="5.6" fill="#1F1108" />
-            <circle cx="125" cy="87" r="2" fill="#FFFFFF" />
+            <g data-part="pupils">
+              <circle cx="93" cy="89" r="5.6" fill="#1F1108" />
+              <circle cx="91" cy="87" r="2" fill="#FFFFFF" />
+              <circle cx="127" cy="89" r="5.6" fill="#1F1108" />
+              <circle cx="125" cy="87" r="2" fill="#FFFFFF" />
+            </g>
+            <path d="M77 85 C83 73, 102 73, 107 85 C98 83, 85 83, 77 85 Z" fill="#6E3C1D" stroke="#241006" strokeWidth="1.5" />
             <path d="M113 85 C118 73, 137 73, 143 85 C135 83, 122 83, 113 85 Z" fill="#6E3C1D" stroke="#241006" strokeWidth="1.5" />
 
             {/* Göz kırpma */}

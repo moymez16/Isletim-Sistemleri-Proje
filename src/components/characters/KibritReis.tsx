@@ -8,7 +8,7 @@ import { CockroachBase, type CockroachCharacterProps } from './CockroachBase';
  */
 export function KibritReis(props: CockroachCharacterProps) {
   return (
-    <CockroachBase ariaLabel="Kibrit Reis — Matches Smoker" {...props}>
+    <CockroachBase ariaLabel="Kibrit Reis — Matches Smoker" personality="kibrit" {...props}>
       {({ uid }) => (
         <>
           <defs>
@@ -157,6 +157,14 @@ export function KibritReis(props: CockroachCharacterProps) {
                 fill="#FCA5A5"
                 opacity="0.85"
               />
+              {/* Kibrit ucu sıcak pırıltı (Özellik #5) */}
+              <g data-part="match-spark" opacity="0">
+                <circle cx="53" cy="147" r="6" fill="#FDE047" opacity="0.55" />
+                <path
+                  d="M53 138 L54.6 145.4 L62 147 L54.6 148.6 L53 156 L51.4 148.6 L44 147 L51.4 145.4 Z"
+                  fill="#FEF08A"
+                />
+              </g>
               {/* Tutuş parmakları */}
               <ellipse cx="135" cy="185" rx="6" ry="4.5" fill="#5A311A" stroke="#241006" strokeWidth="1.3" />
             </g>
@@ -222,13 +230,14 @@ export function KibritReis(props: CockroachCharacterProps) {
 
             {/* Özgüvenli Yarı Kapalı Gözler */}
             <ellipse cx="91" cy="107" rx="14.5" ry="12" fill="#F1EFEA" stroke="#241006" strokeWidth="1.8" />
-            <circle cx="94" cy="108" r="5.8" fill="#1E1008" />
-            <circle cx="92" cy="106" r="2" fill="#FFFFFF" />
-            <path d="M76 104 C82 93, 102 93, 106 105 C98 103, 84 103, 76 104 Z" fill="#5D331A" stroke="#241006" strokeWidth="1.5" />
-
             <ellipse cx="129" cy="107" rx="14.5" ry="12" fill="#F1EFEA" stroke="#241006" strokeWidth="1.8" />
-            <circle cx="126" cy="108" r="5.8" fill="#1E1008" />
-            <circle cx="124" cy="106" r="2" fill="#FFFFFF" />
+            <g data-part="pupils">
+              <circle cx="94" cy="108" r="5.8" fill="#1E1008" />
+              <circle cx="92" cy="106" r="2" fill="#FFFFFF" />
+              <circle cx="126" cy="108" r="5.8" fill="#1E1008" />
+              <circle cx="124" cy="106" r="2" fill="#FFFFFF" />
+            </g>
+            <path d="M76 104 C82 93, 102 93, 106 105 C98 103, 84 103, 76 104 Z" fill="#5D331A" stroke="#241006" strokeWidth="1.5" />
             <path d="M114 105 C118 93, 138 93, 144 104 C136 103, 122 103, 114 105 Z" fill="#5D331A" stroke="#241006" strokeWidth="1.5" />
 
             {/* Göz kırpma katmanı */}

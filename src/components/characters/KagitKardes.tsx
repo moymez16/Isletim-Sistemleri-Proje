@@ -8,7 +8,7 @@ import { CockroachBase, type CockroachCharacterProps } from './CockroachBase';
  */
 export function KagitKardes(props: CockroachCharacterProps) {
   return (
-    <CockroachBase ariaLabel="Kağıt Kardeş — Paper Smoker" {...props}>
+    <CockroachBase ariaLabel="Kağıt Kardeş — Paper Smoker" personality="kagit" {...props}>
       {({ uid }) => (
         <>
           <defs>
@@ -183,12 +183,13 @@ export function KagitKardes(props: CockroachCharacterProps) {
 
             {/* İri Tedirgin Gözler */}
             <circle cx="92" cy="96" r="14.5" fill="#FFFFFF" stroke="#5A3714" strokeWidth="1.5" />
-            <circle cx="94" cy="97" r="7.2" fill="#23170F" />
-            <circle cx="91" cy="93.5" r="2.6" fill="#FFFFFF" />
-
             <circle cx="128" cy="96" r="14.5" fill="#FFFFFF" stroke="#5A3714" strokeWidth="1.5" />
-            <circle cx="126" cy="97" r="7.2" fill="#23170F" />
-            <circle cx="123" cy="93.5" r="2.6" fill="#FFFFFF" />
+            <g data-part="pupils">
+              <circle cx="94" cy="97" r="7.2" fill="#23170F" />
+              <circle cx="91" cy="93.5" r="2.6" fill="#FFFFFF" />
+              <circle cx="126" cy="97" r="7.2" fill="#23170F" />
+              <circle cx="123" cy="93.5" r="2.6" fill="#FFFFFF" />
+            </g>
 
             {/* Göz kırpma katmanı */}
             <g data-part="eyelids">
@@ -204,8 +205,10 @@ export function KagitKardes(props: CockroachCharacterProps) {
               <line x1="72" y1="95" x2="75.5" y2="95" />
               <line x1="144.5" y1="95" x2="148" y2="95" />
               {/* Cam parlaması */}
-              <path d="M84 86 L92 84" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" opacity="0.7" />
-              <path d="M120 86 L128 84" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" opacity="0.7" />
+              <g data-part="glasses-glint">
+                <path d="M84 86 L92 84" stroke="#FFFFFF" strokeWidth="2.1" strokeLinecap="round" opacity="0.85" />
+                <path d="M120 86 L128 84" stroke="#FFFFFF" strokeWidth="2.1" strokeLinecap="round" opacity="0.85" />
+              </g>
             </g>
 
             {/* Tedirgin Ağız + Duyargalar */}

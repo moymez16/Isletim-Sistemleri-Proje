@@ -1,4 +1,6 @@
+import { motion } from 'framer-motion';
 import { Deck, Slide } from 'spectacle';
+import { isFeatureEnabled } from './config/features';
 import { CodePanel } from './components/code/CodePanel';
 import { PresenterHint } from './components/code/PresenterHint';
 import { DeckOverlay } from './components/layout/DeckOverlay';
@@ -51,11 +53,17 @@ const spectacleTheme = {
   },
 };
 
-const cleanTransition = {
-  from: { opacity: 0 },
-  enter: { opacity: 1 },
-  leave: { opacity: 0 },
-};
+const cleanTransition = isFeatureEnabled(4)
+  ? {
+      from: { opacity: 0, transform: 'translateX(36px) scale(0.992)' },
+      enter: { opacity: 1, transform: 'translateX(0px) scale(1)' },
+      leave: { opacity: 0, transform: 'translateX(-36px) scale(0.992)' },
+    }
+  : {
+      from: { opacity: 0 },
+      enter: { opacity: 1 },
+      leave: { opacity: 0 },
+    };
 
 /**
  * Her slaytın sol %55 GSAP/SVG sahnesini döndürür (R ile tekrar oynatma destekli).
@@ -117,19 +125,26 @@ function ConceptCardsPanel({
         const accent = card.accent ?? 'amber';
 
         return (
-          <div
+          <motion.div
             key={card.id}
-            className={`rounded-2xl border-2 px-6 py-5 transition-all duration-300 ${
+            initial={false}
+            animate={{
+              scale: isActive ? 1.018 : 1,
+              y: isActive ? -2 : 0,
+              opacity: isActive ? 1 : isRevealed ? 0.84 : 0.36,
+            }}
+            transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+            className={`rounded-2xl border-2 px-6 py-5 transition-colors duration-300 ${
               isActive
-                ? `${CARD_ACCENT_ACTIVE[accent]} scale-[1.01] opacity-100`
+                ? CARD_ACCENT_ACTIVE[accent]
                 : isRevealed
-                  ? 'border-paper-border/90 bg-paper-bg/90 opacity-82'
-                  : 'border-paper-border/50 bg-paper-bg/40 opacity-38'
+                  ? 'border-paper-border/90 bg-paper-bg/90'
+                  : 'border-paper-border/50 bg-paper-bg/40'
             }`}
           >
             <div className="mb-2 flex items-center gap-3">
               <span
-                className={`rounded-full px-3 py-1 font-ledger text-[15px] font-bold whitespace-nowrap ${
+                className={`rounded-full px-3 py-1 font-ledger text-[15px] font-bold whitespace-nowrap transition-colors duration-300 ${
                   isActive
                     ? CARD_BADGE_ACTIVE[accent]
                     : 'bg-paper-stage text-paper-muted'
@@ -148,30 +163,42 @@ function ConceptCardsPanel({
 
             {card.highlights && card.highlights.length > 0 ? (
               <div className="mt-3.5 flex flex-wrap gap-2.5">
-                {card.highlights.map((chip) => (
-                  <span
+                {card.highlights.map((chip, cIdx) => (
+                  <motion.span
                     key={chip}
-                    className="rounded-xl border border-paper-border bg-white/90 px-3.5 py-1.5 font-ledger text-[15px] font-bold text-paper-ink shadow-sm"
+                    initial={false}
+                    animate={{
+                      opacity: isActive ? 1 : isRevealed ? 0.78 : 0.4,
+                      y: isActive ? 0 : 2,
+                    }}
+                    transition={{ duration: 0.25, delay: isActive ? cIdx * 0.06 : 0 }}
+                    className="rounded-xl border border-paper-border bg-white/95 px-3.5 py-1.5 font-ledger text-[15px] font-bold text-paper-ink shadow-sm"
                   >
                     {chip}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
             ) : null}
-          </div>
+          </motion.div>
         );
       })}
 
       {closingTagline ? (
-        <div
-          className={`mt-2 rounded-2xl border-2 px-6 py-4 text-center transition-all duration-300 ${
+        <motion.div
+          initial={false}
+          animate={{
+            scale: stepIndex >= cards.length - 1 ? 1.02 : 0.98,
+            opacity: stepIndex >= cards.length - 1 ? 1 : 0.36,
+          }}
+          transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+          className={`mt-2 rounded-2xl border-2 px-6 py-4 text-center transition-colors duration-300 ${
             stepIndex >= cards.length - 1
-              ? 'border-accent-amber bg-paper-ink text-paper-bg opacity-100 shadow-md'
-              : 'border-paper-border/50 bg-paper-stage/40 text-paper-muted opacity-38'
+              ? 'border-accent-amber bg-paper-ink text-paper-bg shadow-[0_8px_24px_rgba(245,158,11,0.22)]'
+              : 'border-paper-border/50 bg-paper-stage/40 text-paper-muted'
           }`}
         >
           <p className="text-[23px] font-extrabold tracking-tight">{closingTagline}</p>
-        </div>
+        </motion.div>
       ) : null}
     </div>
   );

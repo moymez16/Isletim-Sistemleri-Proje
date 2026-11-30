@@ -23,5 +23,5 @@ const PUSHER_B_PALETTE: PusherPalette = {
  * Kobalt mavisi blazer ceket (beyaz mendilli) + parlak beyaz rugan ayakkabı.
  */
 export function PusherB(props: CockroachCharacterProps) {
-  return <PusherShared palette={PUSHER_B_PALETTE} {...props} />;
+  return <PusherShared palette={PUSHER_B_PALETTE} personality="pusher-b" {...props} />;
 }

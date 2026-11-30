@@ -23,5 +23,5 @@ const HAMAMCAN_PALETTE: PusherPalette = {
  * Pembe tüvit blazer ceket (beyaz manşetli) + parlak kırmızı rugan ayakkabı.
  */
 export function HamamcanTek(props: CockroachCharacterProps) {
-  return <PusherShared palette={HAMAMCAN_PALETTE} {...props} />;
+  return <PusherShared palette={HAMAMCAN_PALETTE} personality="hamamcan" {...props} />;
 }
