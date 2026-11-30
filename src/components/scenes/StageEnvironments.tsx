@@ -1,50 +1,27 @@
-import { useEffect, useId, useRef } from 'react';
-import gsap from 'gsap';
+import { useId } from 'react';
 
 /**
  * Her slaytın sahne arkasında atmosfer ve mekan derinliği kuran ortam bileşenleri.
- * Tamamı pointer-events-none arka katmanlardır; öndeki karakter/metin kontrastını korur.
+ * Tamamı pointer-events-none arka katmanlardır; sıfır JS/GSAP yüküyle saf CSS/SVG çalışır.
  */
 
-function AmbientDustMotes({ color = '#FDE68A', count = 10 }: { color?: string; count?: number }) {
-  const ref = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ctx = gsap.context(() => {
-      const motes = el.querySelectorAll('[data-dust-mote]');
-      motes.forEach((mote, idx) => {
-        gsap.to(mote, {
-          y: -18 - (idx % 4) * 8,
-          x: (idx % 2 === 0 ? 1 : -1) * (8 + (idx % 3) * 6),
-          opacity: 0.55,
-          duration: 3.2 + (idx % 5) * 0.7,
-          repeat: -1,
-          yoyo: true,
-          delay: idx * 0.25,
-          ease: 'sine.inOut',
-        });
-      });
-    }, ref);
-    return () => ctx.revert();
-  }, [count]);
-
+function AmbientDustMotes({ color = '#FDE68A', count = 6 }: { color?: string; count?: number }) {
+  const capped = Math.min(count, 6);
   return (
-    <div ref={ref} className="pointer-events-none absolute inset-0 overflow-hidden">
-      {Array.from({ length: count }).map((_, idx) => (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      {Array.from({ length: capped }).map((_, idx) => (
         <span
           key={idx}
-          data-dust-mote
           style={{
-            left: `${8 + ((idx * 19) % 84)}%`,
-            top: `${12 + ((idx * 23) % 72)}%`,
-            width: idx % 3 === 0 ? 5 : 3.5,
-            height: idx % 3 === 0 ? 5 : 3.5,
+            left: `${12 + ((idx * 17) % 76)}%`,
+            top: `${16 + ((idx * 21) % 64)}%`,
+            width: idx % 2 === 0 ? 4.5 : 3.5,
+            height: idx % 2 === 0 ? 4.5 : 3.5,
             backgroundColor: color,
-            opacity: 0.16,
+            opacity: 0.24,
+            animationDelay: `${idx * 0.55}s`,
           }}
-          className="absolute rounded-full blur-[0.5px]"
+          className="animate-soft-float absolute rounded-full"
         />
       ))}
     </div>

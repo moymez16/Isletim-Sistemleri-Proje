@@ -518,7 +518,6 @@ export function SmokeRingsSvg({
   className?: string;
 }) {
   const svgRef = useRef<SVGSVGElement | null>(null);
-  const uid = useId().replace(/:/g, '');
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -568,25 +567,26 @@ export function SmokeRingsSvg({
 
   return (
     <svg ref={svgRef} viewBox="0 0 130 110" className={`${className} overflow-visible`} fill="none">
-      <defs>
-        <filter id={`${uid}-smoke-blur`} x="-25%" y="-25%" width="150%" height="150%">
-          <feGaussianBlur stdDeviation="1.3" />
-        </filter>
-      </defs>
-
-      {[0, 1, 2, 3].map((idx) => (
-        <ellipse
-          key={idx}
-          data-smoke-ring
-          cx="52"
-          cy="72"
-          rx="20"
-          ry="9.5"
-          stroke={idx % 2 === 0 ? '#475569' : '#64748B'}
-          strokeWidth="3.8"
-          filter={`url(#${uid}-smoke-blur)`}
-          opacity="0"
-        />
+      {[0, 1, 2].map((idx) => (
+        <g key={idx} data-smoke-ring opacity="0">
+          <ellipse
+            cx="52"
+            cy="72"
+            rx="21"
+            ry="10.5"
+            stroke="#94A3B8"
+            strokeWidth="7"
+            opacity="0.26"
+          />
+          <ellipse
+            cx="52"
+            cy="72"
+            rx="20"
+            ry="9.5"
+            stroke={idx % 2 === 0 ? '#475569' : '#64748B'}
+            strokeWidth="3.5"
+          />
+        </g>
       ))}
     </svg>
   );

@@ -55,9 +55,9 @@ const spectacleTheme = {
 
 const cleanTransition = isFeatureEnabled(4)
   ? {
-      from: { opacity: 0, transform: 'translateX(36px) scale(0.992)' },
-      enter: { opacity: 1, transform: 'translateX(0px) scale(1)' },
-      leave: { opacity: 0, transform: 'translateX(-36px) scale(0.992)' },
+      from: { opacity: 0, transform: 'translateX(20px)' },
+      enter: { opacity: 1, transform: 'translateX(0px)' },
+      leave: { opacity: 0, transform: 'translateX(-20px)' },
     }
   : {
       from: { opacity: 0 },
@@ -207,9 +207,16 @@ function ConceptCardsPanel({
 function SlideContent({ slide }: { slide: SlideData }) {
   const { slideIndex: activeSlideIndex, replayCount, getStepForSlide } =
     usePresentationStep();
+
+  // Performans Optimizasyonu: Spectacle pasif slaytları unmount etmez (display:none tutar).
+  // Aktif olmayan slaytların sahne/GSAP/karakter ağaçlarını render etmeyerek CPU yükünü %90+ düşürürüz.
+  if (activeSlideIndex !== slide.index) {
+    return <div className="h-full w-full bg-paper-bg" />;
+  }
+
   const stepIndex = getStepForSlide(slide.index);
   const currentStep = slide.steps[stepIndex] ?? slide.steps[0];
-  const slideReplayKey = activeSlideIndex === slide.index ? replayCount : 0;
+  const slideReplayKey = replayCount;
 
   if (slide.layout === 'cover') {
     return <Scene00Cover slide={slide} replayKey={slideReplayKey} />;

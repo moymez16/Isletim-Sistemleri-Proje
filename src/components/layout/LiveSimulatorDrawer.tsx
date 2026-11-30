@@ -341,7 +341,7 @@ export function LiveSimulatorDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="pointer-events-auto absolute inset-0 z-[70] flex items-center justify-center bg-stone-950/55 backdrop-blur-sm p-6"
+            className="pointer-events-auto absolute inset-0 z-[70] flex items-center justify-center bg-stone-950/65 p-6"
             onClick={() => setSimulatorOpen(false)}
           >
             <motion.div

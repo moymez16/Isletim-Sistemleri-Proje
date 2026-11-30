@@ -167,8 +167,8 @@ export function Scene00Cover({
         ) : null}
       </div>
 
-      <div className="relative z-10 mt-2 w-full max-w-[1500px] rounded-3xl border-2 border-[#C7BDA9] bg-[#FAF8F3]/75 backdrop-blur-[2px] px-6 pt-5 pb-5 shadow-md">
-        <div className="pointer-events-none absolute inset-x-8 bottom-[70px] h-3 rounded-full bg-[#6B4423]/22 blur-[1px]" />
+      <div className="relative z-10 mt-2 w-full max-w-[1500px] rounded-3xl border-2 border-[#C7BDA9] bg-[#FAF8F3]/88 px-6 pt-5 pb-5 shadow-md">
+        <div className="pointer-events-none absolute inset-x-8 bottom-[70px] h-3 rounded-full bg-[#6B4423]/22" />
 
         <div className="grid grid-cols-7 items-end gap-2">
           {CAST_LINEUP.map((member) => (

@@ -92,7 +92,7 @@ export function Scene01Agenda({ stepIndex, replayKey = 0 }: Scene01AgendaProps) 
         >
           <div
             data-agenda-spot="0"
-            className="pointer-events-none absolute inset-x-8 -top-6 h-40 rounded-full bg-amber-400/20 blur-2xl"
+            className="pointer-events-none absolute inset-x-4 -top-4 h-40 bg-[radial-gradient(ellipse_at_top,rgba(251,191,36,0.22)_0%,transparent_72%)]"
           />
           <span className="relative z-10 w-fit rounded-lg bg-amber-100 px-3 py-1 font-ledger text-[15px] font-bold text-amber-950">
             BÖLÜM 01
@@ -126,7 +126,7 @@ export function Scene01Agenda({ stepIndex, replayKey = 0 }: Scene01AgendaProps) 
         >
           <div
             data-agenda-spot="1"
-            className="pointer-events-none absolute inset-x-8 -top-6 h-40 rounded-full bg-rose-500/18 blur-2xl"
+            className="pointer-events-none absolute inset-x-4 -top-4 h-40 bg-[radial-gradient(ellipse_at_top,rgba(244,63,94,0.2)_0%,transparent_72%)]"
           />
           <span className="relative z-10 w-fit rounded-lg bg-rose-100 px-3 py-1 font-ledger text-[15px] font-bold text-rose-950">
             BÖLÜM 02
@@ -169,7 +169,7 @@ export function Scene01Agenda({ stepIndex, replayKey = 0 }: Scene01AgendaProps) 
         >
           <div
             data-agenda-spot="2"
-            className="pointer-events-none absolute inset-x-8 -top-6 h-40 rounded-full bg-emerald-500/18 blur-2xl"
+            className="pointer-events-none absolute inset-x-4 -top-4 h-40 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.2)_0%,transparent_72%)]"
           />
           <span className="relative z-10 w-fit rounded-lg bg-emerald-100 px-3 py-1 font-ledger text-[15px] font-bold text-emerald-950">
             BÖLÜM 03
@@ -209,7 +209,7 @@ export function Scene01Agenda({ stepIndex, replayKey = 0 }: Scene01AgendaProps) 
         >
           <div
             data-agenda-spot="3"
-            className="pointer-events-none absolute inset-x-8 -top-6 h-40 rounded-full bg-amber-400/20 blur-2xl"
+            className="pointer-events-none absolute inset-x-4 -top-4 h-40 bg-[radial-gradient(ellipse_at_top,rgba(251,191,36,0.22)_0%,transparent_72%)]"
           />
           <span className="relative z-10 w-fit rounded-lg bg-amber-100 px-3 py-1 font-ledger text-[15px] font-bold text-amber-950">
             BÖLÜM 04

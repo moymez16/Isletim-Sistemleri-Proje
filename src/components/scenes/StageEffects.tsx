@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 
 /**
@@ -24,7 +24,6 @@ export function SignalArcSvg({
   className?: string;
 }) {
   const svgRef = useRef<SVGSVGElement | null>(null);
-  const uid = useId().replace(/:/g, '');
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -102,26 +101,23 @@ export function SignalArcSvg({
 
   return (
     <svg ref={svgRef} viewBox={viewBox} className={`pointer-events-none overflow-visible ${className}`} fill="none">
-      <defs>
-        <filter id={`${uid}-glow`} x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="3.2" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
+      {/* feGaussianBlur yerine sıfır filtre maliyetli çift katmanlı neon parıltı */}
+      <path
+        d={pathD}
+        stroke={glowColor}
+        strokeWidth="10"
+        strokeLinecap="round"
+        opacity={active ? 0.22 : 0}
+      />
       <path
         data-arc-path
         d={pathD}
         stroke={color}
-        strokeWidth="4.5"
+        strokeWidth="4.2"
         strokeLinecap="round"
-        filter={`url(#${uid}-glow)`}
       />
       <circle data-arc-ring cx="0" cy="0" r="10" stroke={glowColor} strokeWidth="2.5" opacity="0" />
-      <circle data-arc-pulse cx="0" cy="0" r="6" fill={glowColor} opacity="0" filter={`url(#${uid}-glow)`} />
+      <circle data-arc-pulse cx="0" cy="0" r="5.5" fill={glowColor} opacity="0" />
     </svg>
   );
 }
@@ -354,14 +350,14 @@ export function SparkBurstOverlay({ active }: { active: boolean }) {
     <div ref={ref} className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-visible">
       <div
         data-burst-flash
-        className="h-28 w-28 rounded-full bg-amber-300/75 blur-xl"
+        className="h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(252,211,77,0.85)_0%,rgba(245,158,11,0.28)_50%,transparent_72%)]"
       />
-      {Array.from({ length: 10 }).map((_, idx) => (
+      {Array.from({ length: 8 }).map((_, idx) => (
         <span
           key={`spark-${idx}`}
           data-burst-spark
           className={`absolute h-2 w-2 rounded-full ${
-            idx % 2 === 0 ? 'bg-amber-400 shadow-[0_0_8px_#F59E0B]' : 'bg-rose-500 shadow-[0_0_8px_#E11D48]'
+            idx % 2 === 0 ? 'bg-amber-400' : 'bg-rose-500'
           }`}
         />
       ))}
@@ -369,7 +365,7 @@ export function SparkBurstOverlay({ active }: { active: boolean }) {
         <span
           key={`smoke-${idx}`}
           data-burst-smoke
-          className="absolute h-9 w-9 rounded-full bg-stone-500/45 blur-md"
+          className="absolute h-10 w-10 rounded-full bg-[radial-gradient(circle,rgba(120,113,108,0.48)_0%,rgba(120,113,108,0.18)_55%,transparent_75%)]"
         />
       ))}
     </div>
@@ -438,25 +434,25 @@ export function CurtainCallOverlay({ celebrate }: { celebrate: boolean }) {
     <div ref={ref} className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
       <div
         data-spot-left
-        className="absolute -top-10 left-[12%] h-[460px] w-56 bg-gradient-to-b from-amber-300/20 via-amber-200/8 to-transparent blur-xl"
+        className="absolute -top-10 left-[12%] h-[420px] w-56 bg-[radial-gradient(ellipse_at_top,rgba(252,211,77,0.24)_0%,rgba(253,230,138,0.08)_55%,transparent_80%)]"
       />
       <div
         data-spot-right
-        className="absolute -top-10 right-[12%] h-[460px] w-56 bg-gradient-to-b from-emerald-300/18 via-amber-200/8 to-transparent blur-xl"
+        className="absolute -top-10 right-[12%] h-[420px] w-56 bg-[radial-gradient(ellipse_at_top,rgba(110,231,183,0.2)_0%,rgba(253,230,138,0.08)_55%,transparent_80%)]"
       />
 
-      {Array.from({ length: 16 }).map((_, idx) => (
+      {Array.from({ length: 10 }).map((_, idx) => (
         <span
           key={idx}
           data-confetti
           style={{
-            left: `${8 + ((idx * 17) % 84)}%`,
+            left: `${10 + ((idx * 19) % 80)}%`,
             top: '0%',
             opacity: 0,
             backgroundColor:
               idx % 3 === 0 ? '#F59E0B' : idx % 3 === 1 ? '#10B981' : '#F43F5E',
           }}
-          className="absolute h-2.5 w-2 rounded-sm shadow-sm"
+          className="absolute h-2.5 w-2 rounded-sm"
         />
       ))}
     </div>
