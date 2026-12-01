@@ -21,6 +21,8 @@ export interface ConceptCardItem {
   body: string;
   accent?: 'amber' | 'success' | 'danger' | 'neutral';
   highlights?: string[];
+  /** True ise adım bu karta ulaşana kadar içeriği gizler (Sıra Sizde! cevap kartı için) */
+  hiddenUntilActive?: boolean;
 }
 
 export interface SlideStep {
@@ -673,6 +675,132 @@ mutex.signal()`,
         stepIndex: 2,
         highlightLines: [],
         stageNote: '3. Altın Çıkarım: Scoreboard Deseni & Teşekkürler!',
+      },
+    ],
+  },
+
+  // =========================================================================
+  // SLAYT 11 — Sıra Sizde! Soru 1 / 3 (Kapanıştan Sonra)
+  // =========================================================================
+  {
+    index: 11,
+    eyebrow: 'Sıra Sizde! • Soru 1 / 3',
+    title: 'Sıra Sizde! — Soru 1: Sinyal Sırası',
+    layout: 'split-cards',
+    showTopSemaphoreBar: false,
+    cards: [
+      {
+        id: 'quiz-1-q',
+        badge: 'SIRA SİZDE • SORU 1',
+        title: 'Neden önce agentSem.signal(), sonra smoke()?',
+        body: 'Smoker kodunda makeCigarette() sonrası önce agentSem.signal(), sonra smoke() çağrılıyor. Bu iki satırın yerini değiştirsek ne olur?',
+        accent: 'amber',
+        highlights: ['A) Sistem Deadlock olur', 'B) Deadlock olmaz ama paralellik düşer', 'C) Hiçbir fark olmaz'],
+      },
+      {
+        id: 'quiz-1-a',
+        badge: '✓ DOĞRU CEVAP (B)',
+        title: 'Paralelliği Artırmak İçin!',
+        body: 'makeCigarette() bittiği anda masadaki malzemeler alınmıştır, masa boştur! Önce agentSem.signal() atarak içici sigarasını içerken Agent’ın yeni turu başlatmasını sağlarız. Yer değiştirirsek deadlock olmaz ama içici bitirene kadar sistem boşuna bekler.',
+        accent: 'success',
+        highlights: ['Masa boşaldığı an yeni tur başlar', 'Eşzamanlılık (Concurrency) ↑'],
+        hiddenUntilActive: true,
+      },
+    ],
+    steps: [
+      {
+        stepIndex: 0,
+        highlightLines: [],
+        stageNote: 'Soru 1 sorulur; cevap gizlidir.',
+      },
+      {
+        stepIndex: 1,
+        highlightLines: [],
+        stageNote: 'Cevap açılır; Kibrit Reis zili çalıp duman üflerken OS Garson aynı anda servise geçer.',
+      },
+    ],
+  },
+
+  // =========================================================================
+  // SLAYT 12 — Sıra Sizde! Soru 2 / 3
+  // =========================================================================
+  {
+    index: 12,
+    eyebrow: 'Sıra Sizde! • Soru 2 / 3',
+    title: 'Sıra Sizde! — Soru 2: Mutex Olmasaydı?',
+    layout: 'split-cards',
+    showTopSemaphoreBar: false,
+    cards: [
+      {
+        id: 'quiz-2-q',
+        badge: 'SIRA SİZDE • SORU 2',
+        title: 'Pusher kodunda mutex kullanmasaydık ne olurdu?',
+        body: 'Pusher A, B ve C içindeki mutex.wait() ve mutex.signal() satırlarını tamamen silsek sistem yine düzgün çalışır mı?',
+        accent: 'amber',
+        highlights: ['A) Daha hızlı çalışır, sorun olmaz', 'B) Aynı anda 2 içici uyanır', 'C) Race Condition & Kayıp Uyanış (Kilitlenme)'],
+      },
+      {
+        id: 'quiz-2-a',
+        badge: '✓ DOĞRU CEVAP (C)',
+        title: 'Yarış Durumu ve Kayıp Uyanış!',
+        body: 'Pusher A ve Pusher B aynı anda içeri girip birbirinin bayrağını False okur; ikisi de else dalına düşüp isTobacco=True ve isPaper=True bırakarak çıkar. Masada 2 malzeme olduğu halde hiçbir içici uyanmaz — sistem kilitlenir!',
+        accent: 'danger',
+        highlights: ['Race Condition', 'Lost Wakeup (Kayıp Uyanış)', 'mutex şarttır'],
+        hiddenUntilActive: true,
+      },
+    ],
+    steps: [
+      {
+        stepIndex: 0,
+        highlightLines: [],
+        stageNote: 'Soru 2 sorulur; cevap gizlidir.',
+      },
+      {
+        stepIndex: 1,
+        highlightLines: [],
+        stageNote: 'Cevap açılır; iki Pusher aynı anda dalıp iki ampulü yakar ama Kibrit Reis uyur.',
+      },
+    ],
+  },
+
+  // =========================================================================
+  // SLAYT 13 — Sıra Sizde! Soru 3 / 3
+  // =========================================================================
+  {
+    index: 13,
+    eyebrow: 'Sıra Sizde! • Soru 3 / 3',
+    title: 'Sıra Sizde! — Soru 3: Patil vs Parnas',
+    layout: 'split-cards',
+    showTopSemaphoreBar: false,
+    cards: [
+      {
+        id: 'quiz-3-q',
+        badge: 'SIRA SİZDE • SORU 3',
+        title: 'Patil "çözülemez" demişti — biz nasıl çözdük?',
+        body: 'Suhas Patil (1971) bu problemin semaforlarla çözülemeyeceğini kanıtlamıştı. Bizim çözümümüz Patil’in hangi kuralını aşarak çalıştı?',
+        accent: 'amber',
+        highlights: ['A) Agent kodunu değiştirerek', 'B) Yapay olan if / semafor dizisi yasağını kaldırarak', 'C) 4. bir içici ekleyerek'],
+      },
+      {
+        id: 'quiz-3-a',
+        badge: '✓ DOĞRU CEVAP (B)',
+        title: 'Agent Korundu, Yapay Kısıt Kaldırıldı!',
+        body: 'Agent’a dokunmama kuralı (OS genelliği) gerçekçidir ve korundu. Ancak Patil’in 2. kısıtı (if ve semafor dizisi yasağı) Parnas’a göre yapaydı. Pusher + Mutex + if (hatta Parnas’ın bitwise dizi indekslemesi) ile problem tam çözüldü!',
+        accent: 'success',
+        highlights: ['Agent = Dokunulmaz ✓', 'Pusher + Mutex + Scoreboard ✓'],
+        hiddenUntilActive: true,
+      },
+    ],
+    steps: [
+      {
+        stepIndex: 0,
+        highlightLines: [],
+        stageNote: 'Soru 3 sorulur; cevap gizlidir.',
+      },
+      {
+        stepIndex: 1,
+        highlightLines: [],
+        stageNote: 'Cevap açılır; yapay kısıt kırılır, Hamamcan Tek çözümü kutlar.',
       },
     ],
   },

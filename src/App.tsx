@@ -16,6 +16,7 @@ import { Scene07PusherSolution } from './components/scenes/Scene07PusherSolution
 import { Scene08GeneralizedChaos } from './components/scenes/Scene08GeneralizedChaos';
 import { Scene09Scoreboard } from './components/scenes/Scene09Scoreboard';
 import { Scene10Conclusion } from './components/scenes/Scene10Conclusion';
+import { SceneQuizStage } from './components/scenes/SceneQuizStage';
 import { SLIDES, type ConceptCardItem, type SlideData } from './data/slides';
 import {
   PresentationProvider,
@@ -89,8 +90,14 @@ function renderLeftStage(slide: SlideData, stepIndex: number, replayKey: number)
     case 9:
       return <Scene09Scoreboard stepIndex={stepIndex} replayKey={replayKey} />;
     case 10:
-    default:
       return <Scene10Conclusion stepIndex={stepIndex} replayKey={replayKey} />;
+    case 11:
+      return <SceneQuizStage questionNumber={1} stepIndex={stepIndex} replayKey={replayKey} />;
+    case 12:
+      return <SceneQuizStage questionNumber={2} stepIndex={stepIndex} replayKey={replayKey} />;
+    case 13:
+    default:
+      return <SceneQuizStage questionNumber={3} stepIndex={stepIndex} replayKey={replayKey} />;
   }
 }
 
@@ -123,6 +130,7 @@ function ConceptCardsPanel({
         const isActive = idx === stepIndex;
         const isRevealed = idx <= stepIndex;
         const accent = card.accent ?? 'amber';
+        const isLockedAnswer = Boolean(card.hiddenUntilActive && !isRevealed);
 
         return (
           <motion.div
@@ -131,54 +139,69 @@ function ConceptCardsPanel({
             animate={{
               scale: isActive ? 1.018 : 1,
               y: isActive ? -2 : 0,
-              opacity: isActive ? 1 : isRevealed ? 0.84 : 0.36,
+              opacity: isLockedAnswer ? 0.65 : isActive ? 1 : isRevealed ? 0.84 : 0.36,
             }}
             transition={{ type: 'spring', stiffness: 320, damping: 26 }}
             className={`rounded-2xl border-2 px-6 py-5 transition-colors duration-300 ${
-              isActive
-                ? CARD_ACCENT_ACTIVE[accent]
-                : isRevealed
-                  ? 'border-paper-border/90 bg-paper-bg/90'
-                  : 'border-paper-border/50 bg-paper-bg/40'
+              isLockedAnswer
+                ? 'border-dashed border-paper-border bg-paper-stage/60'
+                : isActive
+                  ? CARD_ACCENT_ACTIVE[accent]
+                  : isRevealed
+                    ? 'border-paper-border/90 bg-paper-bg/90'
+                    : 'border-paper-border/50 bg-paper-bg/40'
             }`}
           >
-            <div className="mb-2 flex items-center gap-3">
-              <span
-                className={`rounded-full px-3 py-1 font-ledger text-[15px] font-bold whitespace-nowrap transition-colors duration-300 ${
-                  isActive
-                    ? CARD_BADGE_ACTIVE[accent]
-                    : 'bg-paper-stage text-paper-muted'
-                }`}
-              >
-                {card.badge}
-              </span>
-              <h2 className="text-[25px] font-extrabold text-paper-ink leading-snug">
-                {card.title}
-              </h2>
-            </div>
-
-            <p className="text-[20px] font-medium text-[#3F3B37] leading-relaxed">
-              {card.body}
-            </p>
-
-            {card.highlights && card.highlights.length > 0 ? (
-              <div className="mt-3.5 flex flex-wrap gap-2.5">
-                {card.highlights.map((chip, cIdx) => (
-                  <motion.span
-                    key={chip}
-                    initial={false}
-                    animate={{
-                      opacity: isActive ? 1 : isRevealed ? 0.78 : 0.4,
-                      y: isActive ? 0 : 2,
-                    }}
-                    transition={{ duration: 0.25, delay: isActive ? cIdx * 0.06 : 0 }}
-                    className="rounded-xl border border-paper-border bg-white/95 px-3.5 py-1.5 font-ledger text-[15px] font-bold text-paper-ink shadow-sm"
-                  >
-                    {chip}
-                  </motion.span>
-                ))}
+            {isLockedAnswer ? (
+              <div className="flex flex-col items-center justify-center py-4 text-center">
+                <span className="rounded-full bg-paper-ink px-4 py-1 font-ledger text-[15px] font-bold text-amber-400">
+                  🔒 CEVAP GİZLİ
+                </span>
+                <p className="mt-2.5 text-[19px] font-bold text-paper-muted">
+                  Sınıftan tahminleri aldıktan sonra cevabı ve tiyatroyu açmak için Space / Sağ Ok tuşuna basın.
+                </p>
               </div>
-            ) : null}
+            ) : (
+              <>
+                <div className="mb-2 flex items-center gap-3">
+                  <span
+                    className={`rounded-full px-3 py-1 font-ledger text-[15px] font-bold whitespace-nowrap transition-colors duration-300 ${
+                      isActive
+                        ? CARD_BADGE_ACTIVE[accent]
+                        : 'bg-paper-stage text-paper-muted'
+                    }`}
+                  >
+                    {card.badge}
+                  </span>
+                  <h2 className="text-[25px] font-extrabold text-paper-ink leading-snug">
+                    {card.title}
+                  </h2>
+                </div>
+
+                <p className="text-[20px] font-medium text-[#3F3B37] leading-relaxed">
+                  {card.body}
+                </p>
+
+                {card.highlights && card.highlights.length > 0 ? (
+                  <div className="mt-3.5 flex flex-wrap gap-2.5">
+                    {card.highlights.map((chip, cIdx) => (
+                      <motion.span
+                        key={chip}
+                        initial={false}
+                        animate={{
+                          opacity: isActive ? 1 : isRevealed ? 0.78 : 0.4,
+                          y: isActive ? 0 : 2,
+                        }}
+                        transition={{ duration: 0.25, delay: isActive ? cIdx * 0.06 : 0 }}
+                        className="rounded-xl border border-paper-border bg-white/95 px-3.5 py-1.5 font-ledger text-[15px] font-bold text-paper-ink shadow-sm"
+                      >
+                        {chip}
+                      </motion.span>
+                    ))}
+                  </div>
+                ) : null}
+              </>
+            )}
           </motion.div>
         );
       })}

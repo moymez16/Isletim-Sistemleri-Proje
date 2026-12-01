@@ -721,5 +721,28 @@ export function playStepSound(slideIndex: number, stepIndex: number): void {
     } else {
       soundEngine.ding();
     }
+  } else if (slideIndex >= 11 && slideIndex <= 13) {
+    if (stepIndex === 0) {
+      if (rich) soundEngine.switchClick();
+    } else if (slideIndex === 11) {
+      if (rich) {
+        soundEngine.signalSweep();
+        window.setTimeout(() => soundEngine.ding(), 150);
+        window.setTimeout(() => soundEngine.matchStrike(), 260);
+        window.setTimeout(() => soundEngine.smokePuff(), 420);
+      } else {
+        soundEngine.ding();
+      }
+    } else if (slideIndex === 12) {
+      soundEngine.deadlock();
+      if (rich) soundEngine.errorBuzz();
+    } else if (slideIndex === 13) {
+      if (rich) {
+        soundEngine.glassSeal();
+        window.setTimeout(() => soundEngine.finaleChime(), 160);
+      } else {
+        soundEngine.ding();
+      }
+    }
   }
 }

@@ -5,17 +5,20 @@ export type SpeakerName =
   | 'Mahmut • Mehmet Can • Semih';
 
 export const SLIDE_SPEAKERS: Record<number, SpeakerName> = {
-  0: 'Mahmut • Mehmet Can • Semih', // Kapak
-  1: 'Mahmut',                      // Gündem
-  2: 'Mahmut',                      // 4 Thread & OS Analojisi
-  3: 'Mahmut',                      // 3 Versiyon
-  4: 'Mehmet Can',                  // Agent A, B, C
-  5: 'Mehmet Can',                  // Doğal Çözüm & Deadlock #6
+  0: 'Mahmut • Mehmet Can • Semih', // Kapak (Hep birlikte)
+  1: 'Semih',                       // Gündem (İlk 4 slayt: 1-4)
+  2: 'Semih',                       // 4 Thread & OS Analojisi
+  3: 'Semih',                       // 3 Versiyon
+  4: 'Semih',                       // Agent A, B, C
+  5: 'Mehmet Can',                  // Doğal Çözüm & Deadlock #6 (Sonraki 4 slayt: 5-8)
   6: 'Mehmet Can',                  // Parnas'ın Fikri: Pushers
-  7: 'Semih',                       // Pusher A + Mutex + Boolean
-  8: 'Semih',                       // Generalized Smokers Kaos
-  9: 'Semih',                       // Scoreboard Deseni
-  10: 'Mahmut • Mehmet Can • Semih', // Kapanış
+  7: 'Mehmet Can',                  // Pusher A + Mutex + Boolean
+  8: 'Mehmet Can',                  // Generalized Smokers Kaos
+  9: 'Mahmut',                      // Scoreboard Deseni (Son 2 slayt: 9-10)
+  10: 'Mahmut',                     // Kapanış
+  11: 'Mahmut • Mehmet Can • Semih', // Sıra Sizde! Soru 1
+  12: 'Mahmut • Mehmet Can • Semih', // Sıra Sizde! Soru 2
+  13: 'Mahmut • Mehmet Can • Semih', // Sıra Sizde! Soru 3
 };
 
 export function getSpeakerForSlide(slideIndex: number): SpeakerName {

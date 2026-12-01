@@ -325,13 +325,12 @@ export function LiveSimulatorDrawer() {
           setSimulatorOpen(next);
           if (next) setSlideMapOpen(false);
         }}
-        className={`pointer-events-auto absolute bottom-3.5 z-40 flex items-center gap-2 rounded-full border border-paper-border bg-[#FAF9F5]/95 px-3.5 py-2 font-ledger text-[14px] font-bold text-paper-ink shadow-sm hover:border-amber-500 hover:bg-amber-50 transition-colors cursor-pointer ${
-          isFeatureEnabled(4) ? 'right-[220px]' : 'right-7'
-        }`}
-        title="Canlı Simülatörü Aç/Kapat (S)"
+        className={`pointer-events-auto absolute bottom-3.5 z-40 flex items-center gap-2 rounded-full border border-paper-border bg-[#FAF9F5]/95 px-3.5 py-2 font-ledger text-[14px] font-bold text-paper-ink shadow-sm hover:border-amber-500 hover:bg-amber-50 transition-colors cursor-pointer ${isFeatureEnabled(4) ? 'right-[220px]' : 'right-7'
+          }`}
+        title="Canlı Simülasyonu Aç/Kapat (S)"
       >
         <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-        <span>Simülatör (S)</span>
+        <span>Simülasyon (S)</span>
       </button>
 
       <AnimatePresence>
@@ -356,7 +355,7 @@ export function LiveSimulatorDrawer() {
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-paper-border pb-3">
                 <div>
                   <h2 className="text-[24px] font-extrabold tracking-tight text-paper-ink">
-                    Canlı Cigarette Smokers Simülatörü
+                    Canlı Cigarette Smokers Simülasyonu
                   </h2>
                   <p className="font-ledger text-[14px] font-semibold text-paper-muted">
                     {mode === 'generalized'
@@ -369,22 +368,20 @@ export function LiveSimulatorDrawer() {
                   <button
                     type="button"
                     onClick={() => resetSim('classic')}
-                    className={`rounded-xl px-3.5 py-1.5 font-ledger text-[14px] font-bold transition-colors cursor-pointer ${
-                      mode === 'classic'
+                    className={`rounded-xl px-3.5 py-1.5 font-ledger text-[14px] font-bold transition-colors cursor-pointer ${mode === 'classic'
                         ? 'bg-[#1C1917] text-amber-400 shadow'
                         : 'bg-paper-stage text-paper-muted hover:text-paper-ink'
-                    }`}
+                      }`}
                   >
                     Klasik (agentSem)
                   </button>
                   <button
                     type="button"
                     onClick={() => resetSim('generalized')}
-                    className={`rounded-xl px-3.5 py-1.5 font-ledger text-[14px] font-bold transition-colors cursor-pointer ${
-                      mode === 'generalized'
+                    className={`rounded-xl px-3.5 py-1.5 font-ledger text-[14px] font-bold transition-colors cursor-pointer ${mode === 'generalized'
                         ? 'bg-emerald-800 text-white shadow'
                         : 'bg-paper-stage text-paper-muted hover:text-paper-ink'
-                    }`}
+                      }`}
                   >
                     Generalized (Scoreboard)
                   </button>
@@ -553,11 +550,10 @@ export function LiveSimulatorDrawer() {
                   return (
                     <div
                       key={s.id}
-                      className={`relative flex flex-col items-center rounded-2xl border-2 px-4 py-3 transition-all duration-300 ${
-                        isActive
+                      className={`relative flex flex-col items-center rounded-2xl border-2 px-4 py-3 transition-all duration-300 ${isActive
                           ? 'border-emerald-500 bg-emerald-50 shadow-lg scale-[1.02]'
                           : 'border-paper-border bg-[#FAF9F5]/85 opacity-80'
-                      }`}
+                        }`}
                     >
                       {isActive ? (
                         <div className="pointer-events-none absolute -top-12 right-4">
@@ -578,9 +574,8 @@ export function LiveSimulatorDrawer() {
                         {s.name}
                       </p>
                       <span
-                        className={`font-ledger text-[13px] font-bold ${
-                          isActive ? 'text-emerald-700' : 'text-paper-muted'
-                        }`}
+                        className={`font-ledger text-[13px] font-bold ${isActive ? 'text-emerald-700' : 'text-paper-muted'
+                          }`}
                       >
                         {isActive ? '★ Uyandı & Tüttürüyor!' : 'Uyuyor (Sem=0)'}
                       </span>
